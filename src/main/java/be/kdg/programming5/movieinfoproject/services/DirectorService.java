@@ -1,5 +1,6 @@
 package be.kdg.programming5.movieinfoproject.services;
 
+import be.kdg.programming5.movieinfoproject.controllers.api.dtos.DirectorDto;
 import be.kdg.programming5.movieinfoproject.domain.Director;
 import be.kdg.programming5.movieinfoproject.repositories.DirectorRepository;
 import org.springframework.stereotype.Service;
@@ -36,5 +37,14 @@ public class DirectorService {
     public Director getDirectorById(int id) {
         return directorRepository.findDirectorById(id);
     }
+
+    public void updateDirector(int id, DirectorDto dto) {
+        var director = directorRepository.findById(id).orElseThrow();
+        director.setName(dto.name());
+        director.setBirthDate(dto.birthDate());
+        director.setNumberOfAwards(dto.numberOfAwards());
+        directorRepository.save(director);
+    }
+
 
 }

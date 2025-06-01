@@ -56,11 +56,6 @@ public class ActorsController {
         }
     }
 
-//    @PostMapping
-//    public ResponseEntity<ActorInfoDto> createNewActor(@RequestBody @Valid ActorInfoDto actorInfoDto) {
-//        var
-//    }
-
 
     @GetMapping("/search")
     public ResponseEntity<List<ActorInfoDto>> SearchActors(@RequestParam String search) {

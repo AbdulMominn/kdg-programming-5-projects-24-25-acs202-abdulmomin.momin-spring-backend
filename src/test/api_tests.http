@@ -50,3 +50,6 @@ X-CSRF-TOKEN: ICxko1Cd8HGmrfD5cv5LrofbeKwlKpZa-_Fwlb70BG7MFHbKGU1SwWKsx0eLnpSYF9
 GET localhost:8081/api/actors-info/2001
 ###
 GET localhost:8081/api/actors-info
+
+###
+GET http://localhost:8081/api/directors-info/2000

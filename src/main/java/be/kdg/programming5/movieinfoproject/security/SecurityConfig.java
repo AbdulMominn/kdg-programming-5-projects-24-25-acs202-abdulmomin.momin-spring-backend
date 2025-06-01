@@ -34,14 +34,16 @@ public class SecurityConfig {
                                 .requestMatchers("/actor/new", "/movie/new").authenticated()
                                 .requestMatchers(HttpMethod.GET, "/api/movies-info").permitAll()
                                 .requestMatchers(HttpMethod.GET, "/api/movies-info/*").permitAll()
-                                .requestMatchers(HttpMethod.POST, "/api/movies-info").authenticated()
+                                .requestMatchers(HttpMethod.OPTIONS).permitAll()
+                                .requestMatchers(HttpMethod.GET, "/api/directors-info/*").permitAll()
+                                .requestMatchers(HttpMethod.PATCH, "/api/directors-info/*").permitAll() // For the separate client
                                 .requestMatchers(HttpMethod.GET, "/api/actors-info").permitAll()
                                 .anyRequest().authenticated())
 
                 .formLogin(login -> login.loginPage("/login").permitAll()
                         .defaultSuccessUrl("/movies", true))
                 .csrf(csrf -> csrf.ignoringRequestMatchers(
-                        antMatcher(HttpMethod.POST, "/api/movies-info")
+                        antMatcher(HttpMethod.PATCH, "/api/directors-info/*")
                 ))
                 .exceptionHandling(handling -> handling.authenticationEntryPoint(
                         (request, response, authException) -> {
