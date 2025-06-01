@@ -37,6 +37,7 @@ function searchTextEntered() {
     }
 }
 
+
 searchTermInput.addEventListener('input', searchTextEntered)
 searchForm.addEventListener('submit', e => e.preventDefault())
 
